@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+# Xcode / iOS
+*.xcodeproj/
+xcuserdata/
+*.xcworkspace/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+# Gradle / Android / Kotlin
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+# Secrets / signing — never commit
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+keystore.properties
+.env
+.env.*
+!.env.example
+secrets/
+# Misc
+*.log
+
+*.zip

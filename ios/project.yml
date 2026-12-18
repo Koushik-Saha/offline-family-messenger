@@ -1,0 +1,91 @@
+# XcodeGen project — generate with:  xcodegen generate
+# Install XcodeGen:  brew install xcodegen   (or see README for no-XcodeGen path)
+name: FamilyCircle
+options:
+  bundleIdPrefix: dev.koushiksaha
+  deploymentTarget:
+    iOS: "18.0"   # Controls need iOS 18+. iPhone 15 Pro is fine.
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Free Apple ID signing: leave DEVELOPMENT_TEAM empty here and pick
+    # your Personal Team in Xcode > Signing & Capabilities for BOTH targets.
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  FamilyCircle:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Family Circle
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSBluetoothAlwaysUsageDescription: "Family Circle uses Bluetooth to exchange encrypted check-ins with your paired family phones when there is no internet."
+        NSBluetoothPeripheralUsageDescription: "Family Circle advertises to your paired family phones so queued check-ins can deliver nearby without internet."
+        NSMicrophoneUsageDescription: "Record short voice notes for your family circle. They are encrypted on this phone before queueing."
+        NSCameraUsageDescription: "Scan a family member's pairing QR code in person."
+        UIBackgroundModes:
+          - bluetooth-central
+          - bluetooth-peripheral
+          - audio
+    entitlements:
+      path: App/FamilyCircle.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.dev.koushiksaha.familycircle
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)dev.koushiksaha.familycircle.shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.koushiksaha.familycircle
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: FamilyCircleWidgets
+        embed: true
+
+  FamilyCircleWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Shared
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Family Circle Widgets
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/FamilyCircleWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.dev.koushiksaha.familycircle
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)dev.koushiksaha.familycircle.shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.koushiksaha.familycircle.widgets
+        TARGETED_DEVICE_FAMILY: "1,2"
+
+  FamilyCircleTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: FamilyCircle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.koushiksaha.familycircle.tests
